@@ -140,7 +140,7 @@ function checkEatApple() {
         ) {
             gameContainer.removeChild(apple);
             generateApple();
-            tailLength++; // Le snake grandit
+            tailLength++;
         }
     }
 }
