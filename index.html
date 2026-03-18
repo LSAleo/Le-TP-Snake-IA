@@ -1,41 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Snake IA</title>
     <link rel="stylesheet" href="css/main.css">
-
 </head>
-
 <body>
     <div id="game-container" style="width: 400px; height: 400px;">
         <div id="snake"></div>
     </div>
-    <button onclick="saveDirection('left')"><</button>
-    <button onclick="saveDirection('right')">></button>
-    <button onclick="saveDirection('up')">^</button>
-    <button onclick="saveDirection('down')">v</button>
-</body>
 
-<script src="js/main.js"></script>
-</html>
+    <div id="controls">
+        <h3>Contrôles Humain</h3>
+        <button onclick="saveDirection('left')"><</button>
+        <button onclick="saveDirection('right')">></button>
+        <button onclick="saveDirection('up')">^</button>
+        <button onclick="saveDirection('down')">v</button>
 
+        <h3>Machine Learning</h3>
+        <button onclick="createNeuralNetwork()">1. Créer le Réseau</button>
+        <button onclick="trainNeuralNetwork()">2. Entraîner l'IA</button>
+        <button onclick="toggleIA()">3. Activer/Désactiver IA</button>
+        <button onclick="saveTrainingData()">Sauvegarder Données</button>
+        <button onclick="loadTrainingData()">Charger Données</button>
 
-
-<div class="login-container" style="visibility: hidden;">
-        <h2>Se connecter</h2>
-        <form method="POST" action="login.php">
-            <div class="form-group">
-                <label for="username">Nom d'utilisateur :</label>
-                <input type="text" id="username" name="username" required="">
-            </div>
-            <div class="form-group">
-                <label for="password">Mot de passe :</label>
-                <input type="password" id="password" name="password" required="">
-            </div>
-            <button type="submit">Connexion</button>
-        </form>
-        <a href="index.html">Retour au formulaire</a>
+        <p>Données collectées: <span id="data-count">0</span></p>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/brain.js@1.6.1/brain.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
